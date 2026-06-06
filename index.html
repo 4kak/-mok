@@ -19,88 +19,34 @@
       margin: 0 auto;
       overflow-x: hidden;
     }
-
-    #app {
-      min-height: 100vh;
-      min-height: -webkit-fill-available;
-      background: #0a0a0a;
-      position: relative;
-    }
-
+    #app { min-height: 100vh; min-height: -webkit-fill-available; background: #0a0a0a; position: relative; }
     .bg-graf {
       position: fixed; inset: 0; pointer-events: none; z-index: 0;
       background:
         radial-gradient(ellipse 60% 40% at 80% 10%, rgba(230,80,30,0.08) 0%, transparent 70%),
         radial-gradient(ellipse 50% 60% at 10% 90%, rgba(30,80,230,0.06) 0%, transparent 70%);
     }
-
     ::-webkit-scrollbar { width: 4px; }
     ::-webkit-scrollbar-track { background: #111; }
     ::-webkit-scrollbar-thumb { background: #e63; border-radius: 2px; }
-
-    .header {
-      position: relative; z-index: 1;
-      padding: env(safe-area-inset-top, 24px) 20px 0;
-      padding-top: max(env(safe-area-inset-top), 24px);
-    }
-    .header-inner {
-      display: flex; align-items: baseline; gap: 8px; padding: 12px 0 8px;
-    }
+    .header { position: relative; z-index: 1; padding: env(safe-area-inset-top, 24px) 20px 0; padding-top: max(env(safe-area-inset-top), 24px); }
+    .header-inner { display: flex; align-items: baseline; gap: 8px; padding: 12px 0 8px; }
     .header-inner span:nth-child(1) { font-size: 10px; color: #e63020; letter-spacing: 4px; }
     .header-inner span:nth-child(2) { font-size: 10px; color: #333; letter-spacing: 2px; }
     .header-inner span:nth-child(3) { font-size: 10px; color: #444; letter-spacing: 2px; font-family: 'M PLUS 1p', sans-serif; }
-
-    .content {
-      position: relative; z-index: 1;
-      padding: 16px 20px 100px;
-    }
-
+    .content { position: relative; z-index: 1; padding: 16px 20px 100px; }
     .counter-block {
       background: linear-gradient(135deg, #1a1a1a 0%, #111 100%);
-      border: 1px solid #2a2a2a;
-      border-left: 3px solid #e63020;
-      border-radius: 4px;
-      padding: 16px 20px;
-      margin-bottom: 12px;
+      border: 1px solid #2a2a2a; border-left: 3px solid #e63020;
+      border-radius: 4px; padding: 16px 20px; margin-bottom: 12px;
     }
-    .big-num {
-      font-family: 'Zen Dots', monospace;
-      font-size: 52px; line-height: 1;
-      color: #e63020; letter-spacing: -2px;
-      text-shadow: 0 0 30px rgba(230,48,32,0.4);
-    }
-    .label-sm {
-      font-family: 'M PLUS 1p', sans-serif;
-      font-size: 11px; color: #666;
-      letter-spacing: 2px; text-transform: uppercase; margin-bottom: 4px;
-    }
-    .money-big {
-      font-family: 'Zen Dots', monospace;
-      font-size: 32px; color: #4cde80;
-      text-shadow: 0 0 20px rgba(76,222,128,0.3);
-    }
-    .blue-big {
-      font-family: 'Zen Dots', monospace;
-      font-size: 32px; color: #4080e6;
-      text-shadow: 0 0 20px rgba(64,128,230,0.3);
-    }
+    .big-num { font-family: 'Zen Dots', monospace; font-size: 52px; line-height: 1; color: #e63020; letter-spacing: -2px; text-shadow: 0 0 30px rgba(230,48,32,0.4); }
+    .label-sm { font-family: 'M PLUS 1p', sans-serif; font-size: 11px; color: #666; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 4px; }
+    .money-big { font-family: 'Zen Dots', monospace; font-size: 32px; color: #4cde80; text-shadow: 0 0 20px rgba(76,222,128,0.3); }
+    .blue-big { font-family: 'Zen Dots', monospace; font-size: 32px; color: #4080e6; text-shadow: 0 0 20px rgba(64,128,230,0.3); }
     .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
-
-    .section-title {
-      font-family: 'Zen Dots', monospace;
-      font-size: 12px; color: #555;
-      letter-spacing: 3px; text-transform: uppercase;
-      margin-bottom: 10px; padding-bottom: 6px;
-      border-bottom: 1px solid #1a1a1a;
-    }
-
-    .entry-card {
-      background: #111;
-      border: 1px solid #1e1e1e;
-      border-left: 3px solid #333;
-      border-radius: 2px;
-      padding: 14px 16px; margin-bottom: 8px;
-    }
+    .section-title { font-family: 'Zen Dots', monospace; font-size: 12px; color: #555; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1px solid #1a1a1a; }
+    .entry-card { background: #111; border: 1px solid #1e1e1e; border-left: 3px solid #333; border-radius: 2px; padding: 14px 16px; margin-bottom: 8px; }
     .entry-card.has-withdrawal { border-left-color: #e63020; }
     .entry-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
     .entry-date { font-size: 12px; color: #e63020; font-family: 'Zen Dots', monospace; }
@@ -110,100 +56,86 @@
     .entry-note { font-size: 12px; color: #aaa; font-family: 'M PLUS 1p', sans-serif; margin-bottom: 4px; }
     .w-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
     .w-tag { font-size: 10px; padding: 2px 8px; border-radius: 2px; background: #2a0e08; color: #e63020; font-family: 'M PLUS 1p', sans-serif; }
-
-    .btn {
-      display: block; width: 100%; padding: 14px;
-      background: #e63020; color: #fff; border: none; border-radius: 2px;
-      font-family: 'Zen Dots', monospace; font-size: 14px; letter-spacing: 2px;
-      cursor: pointer; transition: all 0.15s; -webkit-appearance: none;
-    }
+    .btn { display: block; width: 100%; padding: 14px; background: #e63020; color: #fff; border: none; border-radius: 2px; font-family: 'Zen Dots', monospace; font-size: 14px; letter-spacing: 2px; cursor: pointer; transition: all 0.15s; -webkit-appearance: none; }
     .btn:active { background: #ff4030; transform: scale(0.98); }
     .btn:disabled { background: #333; color: #666; }
-    .btn-ghost {
-      background: transparent; border: 1px solid #333; color: #888; margin-top: 8px;
-    }
+    .btn-ghost { background: transparent; border: 1px solid #333; color: #888; margin-top: 8px; }
     .btn-ghost:active { border-color: #666; color: #ccc; background: transparent; }
-
     .mood-row { display: flex; gap: 6px; margin-bottom: 16px; }
-    .mood-btn {
-      flex: 1; padding: 10px 4px;
-      background: #141414; border: 1px solid #222; border-radius: 2px;
-      cursor: pointer; font-size: 20px; text-align: center; transition: all 0.15s;
-      -webkit-appearance: none;
-    }
+    .mood-btn { flex: 1; padding: 10px 4px; background: #141414; border: 1px solid #222; border-radius: 2px; cursor: pointer; font-size: 20px; text-align: center; transition: all 0.15s; -webkit-appearance: none; }
     .mood-btn.active { background: #1e0a08; border-color: #e63020; box-shadow: 0 0 12px rgba(230,48,32,0.2); }
     .mood-label { font-size: 9px; color: #444; font-family: 'M PLUS 1p', sans-serif; margin-top: 2px; }
     .mood-btn.active .mood-label { color: #e63020; }
-
-    .tag {
-      display: inline-block; padding: 6px 12px; border-radius: 2px;
-      font-size: 12px; font-family: 'M PLUS 1p', sans-serif;
-      background: #1e1e1e; border: 1px solid #333; color: #aaa;
-      cursor: pointer; margin: 3px; transition: all 0.15s;
-    }
+    .tag { display: inline-block; padding: 6px 12px; border-radius: 2px; font-size: 12px; font-family: 'M PLUS 1p', sans-serif; background: #1e1e1e; border: 1px solid #333; color: #aaa; cursor: pointer; margin: 3px; transition: all 0.15s; }
     .tag.active { background: #2a0e08; border-color: #e63020; color: #e63020; }
-
-    .input-field {
-      width: 100%; padding: 12px;
-      background: #141414; border: 1px solid #222; border-radius: 2px;
-      color: #f0f0f0; font-family: 'M PLUS 1p', sans-serif; font-size: 14px;
-      outline: none; resize: none; -webkit-appearance: none;
-    }
+    .input-field { width: 100%; padding: 12px; background: #141414; border: 1px solid #222; border-radius: 2px; color: #f0f0f0; font-family: 'M PLUS 1p', sans-serif; font-size: 14px; outline: none; resize: none; -webkit-appearance: none; }
     .input-field:focus { border-color: #e63020; }
-
     .form-label { font-size: 12px; color: #666; font-family: 'M PLUS 1p', sans-serif; margin-bottom: 8px; }
     .form-group { margin-bottom: 16px; }
-
-    /* Bottom Nav */
-    .nav {
-      position: fixed;
-      bottom: 0; left: 50%; transform: translateX(-50%);
-      width: 100%; max-width: 480px;
-      background: #0d0d0d; border-top: 1px solid #1a1a1a;
-      display: flex; z-index: 10;
-      padding-bottom: env(safe-area-inset-bottom, 0);
-    }
-    .nav-btn {
-      flex: 1; padding: 14px 0;
-      background: none; border: none; border-top: 2px solid transparent;
-      color: #555; cursor: pointer;
-      font-family: 'Zen Dots', monospace; font-size: 11px; letter-spacing: 1px;
-      transition: color 0.15s; -webkit-appearance: none;
-    }
+    .nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; background: #0d0d0d; border-top: 1px solid #1a1a1a; display: flex; z-index: 10; padding-bottom: env(safe-area-inset-bottom, 0); }
+    .nav-btn { flex: 1; padding: 14px 0; background: none; border: none; border-top: 2px solid transparent; color: #555; cursor: pointer; font-family: 'Zen Dots', monospace; font-size: 11px; letter-spacing: 1px; transition: color 0.15s; -webkit-appearance: none; }
     .nav-btn.active { color: #e63020; border-top-color: #e63020; }
-
-    .success-flash {
-      position: fixed; top: 0; left: 0; right: 0;
-      background: #e63020; padding: 16px; text-align: center;
-      font-family: 'Zen Dots', monospace; font-size: 14px; letter-spacing: 2px;
-      z-index: 100; animation: flashIn 0.3s ease;
-      padding-top: max(env(safe-area-inset-top), 16px);
-    }
-    @keyframes flashIn {
-      from { transform: translateY(-100%); }
-      to { transform: translateY(0); }
-    }
-
-    .empty-msg {
-      text-align: center; padding: 40px 0;
-      color: #444; font-family: 'M PLUS 1p', sans-serif; font-size: 13px;
-    }
-
+    .success-flash { position: fixed; top: 0; left: 0; right: 0; background: #e63020; padding: 16px; text-align: center; font-family: 'Zen Dots', monospace; font-size: 14px; letter-spacing: 2px; z-index: 100; animation: flashIn 0.3s ease; padding-top: max(env(safe-area-inset-top), 16px); }
+    @keyframes flashIn { from { transform: translateY(-100%); } to { transform: translateY(0); } }
+    .empty-msg { text-align: center; padding: 40px 0; color: #444; font-family: 'M PLUS 1p', sans-serif; font-size: 13px; }
     .tab { display: none; }
     .tab.active { display: block; }
+
+    /* クリッカー */
+    .clicker-wrap { text-align: center; padding: 20px 0; }
+    .clicker-btn {
+      width: 180px; height: 180px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #2a0e08, #1a0a06);
+      border: 3px solid #e63020;
+      box-shadow: 0 0 30px rgba(230,48,32,0.3), inset 0 0 20px rgba(0,0,0,0.5);
+      font-size: 48px; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      margin: 0 auto; transition: all 0.1s; -webkit-appearance: none;
+      position: relative; overflow: hidden;
+    }
+    .clicker-btn:active { transform: scale(0.93); box-shadow: 0 0 10px rgba(230,48,32,0.2); }
+    .clicker-count { font-family: 'Zen Dots', monospace; font-size: 32px; color: #e63020; text-shadow: 0 0 20px rgba(230,48,32,0.5); }
+    .clicker-sub { font-family: 'M PLUS 1p', sans-serif; font-size: 11px; color: #555; margin-top: 4px; }
+    .clicker-msg {
+      min-height: 60px; display: flex; align-items: center; justify-content: center;
+      font-family: 'M PLUS 1p', sans-serif; font-size: 15px; color: #f0f0f0;
+      text-align: center; padding: 0 20px; line-height: 1.6;
+      transition: opacity 0.3s;
+    }
+    .clicker-milestone {
+      background: #1a1a1a; border: 1px solid #2a2a2a; border-left: 3px solid #e63020;
+      border-radius: 4px; padding: 10px 16px; margin-bottom: 10px;
+      font-family: 'M PLUS 1p', sans-serif; font-size: 12px; color: #888;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .clicker-milestone span { color: #e63020; font-family: 'Zen Dots', monospace; font-size: 14px; }
+    .ripple {
+      position: absolute; border-radius: 50%;
+      background: rgba(230,48,32,0.3);
+      animation: ripple-anim 0.6s ease-out forwards;
+      pointer-events: none;
+    }
+    @keyframes ripple-anim {
+      from { transform: scale(0); opacity: 1; }
+      to { transform: scale(3); opacity: 0; }
+    }
+    .milestone-flash {
+      position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(230,48,32,0.15);
+      z-index: 50; pointer-events: none;
+      animation: mflash 0.5s ease-out forwards;
+    }
+    @keyframes mflash { from { opacity: 1; } to { opacity: 0; } }
   </style>
 </head>
 <body>
 <div id="app">
   <div class="bg-graf"></div>
-
   <div id="success-flash" class="success-flash" style="display:none">✓ 記録完了</div>
 
   <div class="header">
     <div class="header-inner">
-      <span>NO SMOKE</span>
-      <span>///</span>
-      <span>禁煙日記</span>
+      <span>NO SMOKE</span><span>///</span><span>禁煙日記</span>
     </div>
   </div>
 
@@ -237,34 +169,28 @@
       </div>
 
       <div id="recent-entries"></div>
-
       <button class="btn" style="margin-top:20px;" onclick="showTab('add')">+ 今の状態を記録</button>
     </div>
 
     <!-- ADD -->
     <div id="tab-add" class="tab">
       <div class="section-title" style="margin-bottom:16px;">今の状態を記録</div>
-
       <div class="form-group">
         <div class="form-label">気分は？</div>
         <div class="mood-row" id="mood-row"></div>
       </div>
-
       <div class="form-group">
         <div class="form-label">体調メモ</div>
         <textarea class="input-field" id="input-physical" rows="2" placeholder="体調の変化、気づき..."></textarea>
       </div>
-
       <div class="form-group">
         <div class="form-label">禁断症状（複数選択可）</div>
         <div id="withdrawal-tags"></div>
       </div>
-
       <div class="form-group">
         <div class="form-label">ひとこと</div>
         <textarea class="input-field" id="input-note" rows="3" placeholder="今日のこと、自分へのメッセージ..."></textarea>
       </div>
-
       <button class="btn" id="submit-btn" onclick="submitEntry()" disabled>記録する</button>
       <button class="btn btn-ghost" onclick="showTab('home')">キャンセル</button>
     </div>
@@ -275,18 +201,41 @@
       <div id="log-entries"></div>
     </div>
 
+    <!-- CLICKER -->
+    <div id="tab-click" class="tab">
+      <div class="section-title">手持ち無沙汰クリッカー</div>
+
+      <div class="clicker-wrap">
+        <button class="clicker-btn" id="clicker-btn" onclick="doClick(event)">
+          🚬
+          <div class="clicker-count" id="click-count">0</div>
+          <div class="clicker-sub">タップ！</div>
+        </button>
+      </div>
+
+      <div class="clicker-msg" id="clicker-msg">吸いたくなったらここをひたすら叩け</div>
+
+      <div style="margin-top:16px;">
+        <div class="section-title">マイルストーン</div>
+        <div id="milestones"></div>
+      </div>
+
+      <button class="btn btn-ghost" style="margin-top:16px;" onclick="resetClicker()">リセット</button>
+    </div>
+
   </div>
 
   <nav class="nav">
     <button class="nav-btn active" id="nav-home" onclick="showTab('home')">⬛ HOME</button>
     <button class="nav-btn" id="nav-add" onclick="showTab('add')">✚ 記録</button>
+    <button class="nav-btn" id="nav-click" onclick="showTab('click')">👊 叩く</button>
     <button class="nav-btn" id="nav-log" onclick="showTab('log')">≡ ログ</button>
   </nav>
 </div>
 
 <script>
 const START_DATE = new Date("2026-06-07T00:00:00+0900");
-const CIGS_PER_DAY = 20;
+const CIGS_PER_DAY = 50;
 const CIG_PRICE_PER_PACK = 620;
 
 const MOOD_OPTIONS = [
@@ -302,13 +251,36 @@ const WITHDRAWAL_TAGS = [
   "眠れない","食欲増加","手持ち無沙汰","めまい","咳・痰"
 ];
 
+const MILESTONE_MSGS = [
+  { at: 100,  msg: "100回！指が覚えてきた。これが禁煙パワーだ🔥" },
+  { at: 200,  msg: "200回！タバコの代わりに指を鍛えてる、天才か🤙" },
+  { at: 300,  msg: "300回！もうここまで来たら吸う理由がない💀" },
+  { at: 400,  msg: "400回！お前の意志は鉄より硬い⚙️" },
+  { at: 500,  msg: "500回！半分ッッ！吸いたい気持ち、消えてきてない？😤" },
+  { at: 600,  msg: "600回！タバコより指のほうが強い🦾" },
+  { at: 700,  msg: "700回！ここまで来たらもう負けない💯" },
+  { at: 800,  msg: "800回！体が覚え始めてる、禁煙って習慣だ🧠" },
+  { at: 900,  msg: "900回！あと100で1000だぞ、やめるな！👊" },
+  { at: 1000, msg: "🎉 1000回達成！！！お前はもう別次元の存在だ🔥🔥🔥" },
+];
+
+const IDLE_MSGS = [
+  "吸いたくなったらここを叩け",
+  "手が暇なら指を動かせ",
+  "タバコの代わりにこれを叩け",
+  "衝動は3分で消える。叩き続けろ",
+  "深呼吸して、また叩け",
+];
+
+let clickCount = 0;
+let entries = [];
 let selectedMood = null;
 let selectedWithdrawal = [];
-let entries = [];
 
 try { entries = JSON.parse(localStorage.getItem("qsd_entries") || "[]"); } catch {}
+try { clickCount = parseInt(localStorage.getItem("qsd_clicks") || "0"); } catch {}
 
-// Init mood buttons
+// mood buttons
 const moodRow = document.getElementById("mood-row");
 MOOD_OPTIONS.forEach((m, i) => {
   const btn = document.createElement("button");
@@ -322,7 +294,7 @@ MOOD_OPTIONS.forEach((m, i) => {
   moodRow.appendChild(btn);
 });
 
-// Init withdrawal tags
+// withdrawal tags
 const tagsContainer = document.getElementById("withdrawal-tags");
 WITHDRAWAL_TAGS.forEach(t => {
   const btn = document.createElement("button");
@@ -357,6 +329,55 @@ function updateCounter() {
   const saved = Math.floor((e.days * CIGS_PER_DAY / 20) * CIG_PRICE_PER_PACK);
   document.getElementById("saved-money").textContent = "¥" + saved.toLocaleString();
   document.getElementById("saved-cigs").textContent = e.days * CIGS_PER_DAY;
+}
+
+function doClick(e) {
+  clickCount++;
+  localStorage.setItem("qsd_clicks", clickCount);
+  document.getElementById("click-count").textContent = clickCount;
+
+  // ripple
+  const btn = document.getElementById("clicker-btn");
+  const ripple = document.createElement("div");
+  ripple.className = "ripple";
+  ripple.style.width = ripple.style.height = "80px";
+  ripple.style.left = "50px"; ripple.style.top = "50px";
+  btn.appendChild(ripple);
+  setTimeout(() => ripple.remove(), 600);
+
+  // milestone check
+  const milestone = MILESTONE_MSGS.find(m => m.at === clickCount);
+  if (milestone) {
+    document.getElementById("clicker-msg").textContent = milestone.msg;
+    const flash = document.createElement("div");
+    flash.className = "milestone-flash";
+    document.body.appendChild(flash);
+    setTimeout(() => flash.remove(), 500);
+    renderMilestones();
+  } else if (clickCount % 10 === 0) {
+    // every 10 clicks, random idle msg
+    const msg = IDLE_MSGS[Math.floor(Math.random() * IDLE_MSGS.length)];
+    document.getElementById("clicker-msg").textContent = msg;
+  }
+}
+
+function resetClicker() {
+  if (!confirm("カウントをリセットしますか？")) return;
+  clickCount = 0;
+  localStorage.setItem("qsd_clicks", 0);
+  document.getElementById("click-count").textContent = 0;
+  document.getElementById("clicker-msg").textContent = "吸いたくなったらここをひたすら叩け";
+  renderMilestones();
+}
+
+function renderMilestones() {
+  const container = document.getElementById("milestones");
+  container.innerHTML = MILESTONE_MSGS.map(m => `
+    <div class="clicker-milestone">
+      <span>${m.at}回</span>
+      <span style="color:${clickCount >= m.at ? '#4cde80' : '#333'};font-size:16px;">${clickCount >= m.at ? '✓' : '○'}</span>
+    </div>
+  `).join("");
 }
 
 function renderRecent() {
@@ -413,8 +434,6 @@ function submitEntry() {
   };
   entries.unshift(entry);
   localStorage.setItem("qsd_entries", JSON.stringify(entries));
-
-  // Reset form
   selectedMood = null;
   selectedWithdrawal = [];
   document.querySelectorAll(".mood-btn").forEach(b => b.classList.remove("active"));
@@ -422,24 +441,24 @@ function submitEntry() {
   document.getElementById("input-physical").value = "";
   document.getElementById("input-note").value = "";
   document.getElementById("submit-btn").disabled = true;
-
-  // Flash
   const flash = document.getElementById("success-flash");
   flash.style.display = "block";
   setTimeout(() => { flash.style.display = "none"; showTab("home"); }, 1200);
 }
 
 function showTab(name) {
-  ["home","add","log"].forEach(t => {
+  ["home","add","log","click"].forEach(t => {
     document.getElementById("tab-" + t).classList.toggle("active", t === name);
     document.getElementById("nav-" + t).classList.toggle("active", t === name);
   });
   if (name === "home") { renderRecent(); updateCounter(); }
   if (name === "log") renderLog();
+  if (name === "click") { document.getElementById("click-count").textContent = clickCount; renderMilestones(); }
 }
 
 updateCounter();
 renderRecent();
+renderMilestones();
 setInterval(updateCounter, 60000);
 </script>
 </body>
