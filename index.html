@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="禁煙日記">
+  <title>禁煙日記 — NO SMOKE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Dots&family=M+PLUS+1p:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body { height: 100%; background: #0a0a0a; }
+    body {
+      font-family: 'Zen Dots', monospace;
+      color: #f0f0f0;
+      max-width: 480px;
+      margin: 0 auto;
+      overflow-x: hidden;
+    }
+
+    #app {
+      min-height: 100vh;
+      min-height: -webkit-fill-available;
+      background: #0a0a0a;
+      position: relative;
+    }
+
+    .bg-graf {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background:
+        radial-gradient(ellipse 60% 40% at 80% 10%, rgba(230,80,30,0.08) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 60% at 10% 90%, rgba(30,80,230,0.06) 0%, transparent 70%);
+    }
+
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: #111; }
+    ::-webkit-scrollbar-thumb { background: #e63; border-radius: 2px; }
+
+    .header {
+      position: relative; z-index: 1;
+      padding: env(safe-area-inset-top, 24px) 20px 0;
+      padding-top: max(env(safe-area-inset-top), 24px);
+    }
+    .header-inner {
+      display: flex; align-items: baseline; gap: 8px; padding: 12px 0 8px;
+    }
+    .header-inner span:nth-child(1) { font-size: 10px; color: #e63020; letter-spacing: 4px; }
+    .header-inner span:nth-child(2) { font-size: 10px; color: #333; letter-spacing: 2px; }
+    .header-inner span:nth-child(3) { font-size: 10px; color: #444; letter-spacing: 2px; font-family: 'M PLUS 1p', sans-serif; }
+
+    .content {
+      position: relative; z-index: 1;
+      padding: 16px 20px 100px;
+    }
+
+    .counter-block {
+      background: linear-gradient(135deg, #1a1a1a 0%, #111 100%);
+      border: 1px solid #2a2a2a;
+      border-left: 3px solid #e63020;
+      border-radius: 4px;
+      padding: 16px 20px;
+      margin-bottom: 12px;
+    }
+    .big-num {
+      font-family: 'Zen Dots', monospace;
+      font-size: 52px; line-height: 1;
+      color: #e63020; letter-spacing: -2px;
+      text-shadow: 0 0 30px rgba(230,48,32,0.4);
+    }
+    .label-sm {
+      font-family: 'M PLUS 1p', sans-serif;
+      font-size: 11px; color: #666;
+      letter-spacing: 2px; text-transform: uppercase; margin-bottom: 4px;
+    }
+    .money-big {
+      font-family: 'Zen Dots', monospace;
+      font-size: 32px; color: #4cde80;
+      text-shadow: 0 0 20px rgba(76,222,128,0.3);
+    }
+    .blue-big {
+      font-family: 'Zen Dots', monospace;
+      font-size: 32px; color: #4080e6;
+      text-shadow: 0 0 20px rgba(64,128,230,0.3);
+    }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+
+    .section-title {
+      font-family: 'Zen Dots', monospace;
+      font-size: 12px; color: #555;
+      letter-spacing: 3px; text-transform: uppercase;
+      margin-bottom: 10px; padding-bottom: 6px;
+      border-bottom: 1px solid #1a1a1a;
+    }
+
+    .entry-card {
+      background: #111;
+      border: 1px solid #1e1e1e;
+      border-left: 3px solid #333;
+      border-radius: 2px;
+      padding: 14px 16px; margin-bottom: 8px;
+    }
+    .entry-card.has-withdrawal { border-left-color: #e63020; }
+    .entry-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .entry-date { font-size: 12px; color: #e63020; font-family: 'Zen Dots', monospace; }
+    .entry-time { font-size: 10px; color: #444; font-family: 'M PLUS 1p', sans-serif; }
+    .entry-emoji { font-size: 22px; }
+    .entry-text { font-size: 12px; color: #888; font-family: 'M PLUS 1p', sans-serif; margin-bottom: 4px; }
+    .entry-note { font-size: 12px; color: #aaa; font-family: 'M PLUS 1p', sans-serif; margin-bottom: 4px; }
+    .w-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+    .w-tag { font-size: 10px; padding: 2px 8px; border-radius: 2px; background: #2a0e08; color: #e63020; font-family: 'M PLUS 1p', sans-serif; }
+
+    .btn {
+      display: block; width: 100%; padding: 14px;
+      background: #e63020; color: #fff; border: none; border-radius: 2px;
+      font-family: 'Zen Dots', monospace; font-size: 14px; letter-spacing: 2px;
+      cursor: pointer; transition: all 0.15s; -webkit-appearance: none;
+    }
+    .btn:active { background: #ff4030; transform: scale(0.98); }
+    .btn:disabled { background: #333; color: #666; }
+    .btn-ghost {
+      background: transparent; border: 1px solid #333; color: #888; margin-top: 8px;
+    }
+    .btn-ghost:active { border-color: #666; color: #ccc; background: transparent; }
+
+    .mood-row { display: flex; gap: 6px; margin-bottom: 16px; }
+    .mood-btn {
+      flex: 1; padding: 10px 4px;
+      background: #141414; border: 1px solid #222; border-radius: 2px;
+      cursor: pointer; font-size: 20px; text-align: center; transition: all 0.15s;
+      -webkit-appearance: none;
+    }
+    .mood-btn.active { background: #1e0a08; border-color: #e63020; box-shadow: 0 0 12px rgba(230,48,32,0.2); }
+    .mood-label { font-size: 9px; color: #444; font-family: 'M PLUS 1p', sans-serif; margin-top: 2px; }
+    .mood-btn.active .mood-label { color: #e63020; }
+
+    .tag {
+      display: inline-block; padding: 6px 12px; border-radius: 2px;
+      font-size: 12px; font-family: 'M PLUS 1p', sans-serif;
+      background: #1e1e1e; border: 1px solid #333; color: #aaa;
+      cursor: pointer; margin: 3px; transition: all 0.15s;
+    }
+    .tag.active { background: #2a0e08; border-color: #e63020; color: #e63020; }
+
+    .input-field {
+      width: 100%; padding: 12px;
+      background: #141414; border: 1px solid #222; border-radius: 2px;
+      color: #f0f0f0; font-family: 'M PLUS 1p', sans-serif; font-size: 14px;
+      outline: none; resize: none; -webkit-appearance: none;
+    }
+    .input-field:focus { border-color: #e63020; }
+
+    .form-label { font-size: 12px; color: #666; font-family: 'M PLUS 1p', sans-serif; margin-bottom: 8px; }
+    .form-group { margin-bottom: 16px; }
+
+    /* Bottom Nav */
+    .nav {
+      position: fixed;
+      bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 100%; max-width: 480px;
+      background: #0d0d0d; border-top: 1px solid #1a1a1a;
+      display: flex; z-index: 10;
+      padding-bottom: env(safe-area-inset-bottom, 0);
+    }
+    .nav-btn {
+      flex: 1; padding: 14px 0;
+      background: none; border: none; border-top: 2px solid transparent;
+      color: #555; cursor: pointer;
+      font-family: 'Zen Dots', monospace; font-size: 11px; letter-spacing: 1px;
+      transition: color 0.15s; -webkit-appearance: none;
+    }
+    .nav-btn.active { color: #e63020; border-top-color: #e63020; }
+
+    .success-flash {
+      position: fixed; top: 0; left: 0; right: 0;
+      background: #e63020; padding: 16px; text-align: center;
+      font-family: 'Zen Dots', monospace; font-size: 14px; letter-spacing: 2px;
+      z-index: 100; animation: flashIn 0.3s ease;
+      padding-top: max(env(safe-area-inset-top), 16px);
+    }
+    @keyframes flashIn {
+      from { transform: translateY(-100%); }
+      to { transform: translateY(0); }
+    }
+
+    .empty-msg {
+      text-align: center; padding: 40px 0;
+      color: #444; font-family: 'M PLUS 1p', sans-serif; font-size: 13px;
+    }
+
+    .tab { display: none; }
+    .tab.active { display: block; }
+  </style>
+</head>
+<body>
+<div id="app">
+  <div class="bg-graf"></div>
+
+  <div id="success-flash" class="success-flash" style="display:none">✓ 記録完了</div>
+
+  <div class="header">
+    <div class="header-inner">
+      <span>NO SMOKE</span>
+      <span>///</span>
+      <span>禁煙日記</span>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- HOME -->
+    <div id="tab-home" class="tab active">
+      <div class="counter-block" style="text-align:center; padding:28px 20px;">
+        <div class="label-sm">禁煙継続中</div>
+        <div style="display:flex;justify-content:center;align-items:baseline;gap:4px;">
+          <span class="big-num" id="cnt-days">0</span>
+          <span style="color:#e63020;font-size:18px;margin-right:12px;">日</span>
+          <span style="color:#888;font-size:24px;font-family:'Zen Dots',monospace;" id="cnt-hours">00</span>
+          <span style="color:#444;font-size:14px;">h</span>
+          <span style="color:#888;font-size:24px;font-family:'Zen Dots',monospace;" id="cnt-mins">00</span>
+          <span style="color:#444;font-size:14px;">m</span>
+        </div>
+        <div style="margin-top:6px;color:#444;font-size:11px;font-family:'M PLUS 1p',sans-serif;">2026.06.07 〜</div>
+      </div>
+
+      <div class="grid2">
+        <div class="counter-block" style="border-left-color:#4cde80;">
+          <div class="label-sm">節約金額</div>
+          <div class="money-big" id="saved-money">¥0</div>
+        </div>
+        <div class="counter-block" style="border-left-color:#4080e6;">
+          <div class="label-sm">吸わなかった本数</div>
+          <div class="blue-big" id="saved-cigs">0</div>
+          <div style="font-size:11px;color:#444;font-family:'M PLUS 1p',sans-serif;">本</div>
+        </div>
+      </div>
+
+      <div id="recent-entries"></div>
+
+      <button class="btn" style="margin-top:20px;" onclick="showTab('add')">+ 今の状態を記録</button>
+    </div>
+
+    <!-- ADD -->
+    <div id="tab-add" class="tab">
+      <div class="section-title" style="margin-bottom:16px;">今の状態を記録</div>
+
+      <div class="form-group">
+        <div class="form-label">気分は？</div>
+        <div class="mood-row" id="mood-row"></div>
+      </div>
+
+      <div class="form-group">
+        <div class="form-label">体調メモ</div>
+        <textarea class="input-field" id="input-physical" rows="2" placeholder="体調の変化、気づき..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <div class="form-label">禁断症状（複数選択可）</div>
+        <div id="withdrawal-tags"></div>
+      </div>
+
+      <div class="form-group">
+        <div class="form-label">ひとこと</div>
+        <textarea class="input-field" id="input-note" rows="3" placeholder="今日のこと、自分へのメッセージ..."></textarea>
+      </div>
+
+      <button class="btn" id="submit-btn" onclick="submitEntry()" disabled>記録する</button>
+      <button class="btn btn-ghost" onclick="showTab('home')">キャンセル</button>
+    </div>
+
+    <!-- LOG -->
+    <div id="tab-log" class="tab">
+      <div class="section-title" id="log-title">記録一覧 — 0件</div>
+      <div id="log-entries"></div>
+    </div>
+
+  </div>
+
+  <nav class="nav">
+    <button class="nav-btn active" id="nav-home" onclick="showTab('home')">⬛ HOME</button>
+    <button class="nav-btn" id="nav-add" onclick="showTab('add')">✚ 記録</button>
+    <button class="nav-btn" id="nav-log" onclick="showTab('log')">≡ ログ</button>
+  </nav>
+</div>
+
+<script>
+const START_DATE = new Date("2026-06-07T00:00:00+0900");
+const CIGS_PER_DAY = 20;
+const CIG_PRICE_PER_PACK = 620;
+
+const MOOD_OPTIONS = [
+  { emoji: "💀", label: "最悪" },
+  { emoji: "😤", label: "つらい" },
+  { emoji: "😐", label: "普通" },
+  { emoji: "💪", label: "がんばる" },
+  { emoji: "🔥", label: "最高" },
+];
+
+const WITHDRAWAL_TAGS = [
+  "吸いたい衝動","イライラ","集中できない","頭痛","口寂しい",
+  "眠れない","食欲増加","手持ち無沙汰","めまい","咳・痰"
+];
+
+let selectedMood = null;
+let selectedWithdrawal = [];
+let entries = [];
+
+try { entries = JSON.parse(localStorage.getItem("qsd_entries") || "[]"); } catch {}
+
+// Init mood buttons
+const moodRow = document.getElementById("mood-row");
+MOOD_OPTIONS.forEach((m, i) => {
+  const btn = document.createElement("button");
+  btn.className = "mood-btn";
+  btn.innerHTML = `<div>${m.emoji}</div><div class="mood-label">${m.label}</div>`;
+  btn.onclick = () => {
+    selectedMood = i;
+    document.querySelectorAll(".mood-btn").forEach((b, j) => b.classList.toggle("active", j === i));
+    document.getElementById("submit-btn").disabled = false;
+  };
+  moodRow.appendChild(btn);
+});
+
+// Init withdrawal tags
+const tagsContainer = document.getElementById("withdrawal-tags");
+WITHDRAWAL_TAGS.forEach(t => {
+  const btn = document.createElement("button");
+  btn.className = "tag";
+  btn.textContent = t;
+  btn.onclick = () => {
+    if (selectedWithdrawal.includes(t)) {
+      selectedWithdrawal = selectedWithdrawal.filter(x => x !== t);
+      btn.classList.remove("active");
+    } else {
+      selectedWithdrawal.push(t);
+      btn.classList.add("active");
+    }
+  };
+  tagsContainer.appendChild(btn);
+});
+
+function getElapsed() {
+  const diff = new Date() - START_DATE;
+  return {
+    days: Math.floor(diff / 86400000),
+    hours: Math.floor((diff % 86400000) / 3600000),
+    mins: Math.floor((diff % 3600000) / 60000)
+  };
+}
+
+function updateCounter() {
+  const e = getElapsed();
+  document.getElementById("cnt-days").textContent = e.days;
+  document.getElementById("cnt-hours").textContent = String(e.hours).padStart(2, "0");
+  document.getElementById("cnt-mins").textContent = String(e.mins).padStart(2, "0");
+  const saved = Math.floor((e.days * CIGS_PER_DAY / 20) * CIG_PRICE_PER_PACK);
+  document.getElementById("saved-money").textContent = "¥" + saved.toLocaleString();
+  document.getElementById("saved-cigs").textContent = e.days * CIGS_PER_DAY;
+}
+
+function renderRecent() {
+  const container = document.getElementById("recent-entries");
+  if (entries.length === 0) { container.innerHTML = ""; return; }
+  let html = '<div class="section-title" style="margin-top:20px;">最新の記録</div>';
+  entries.slice(0, 2).forEach(e => {
+    html += `<div class="entry-card ${e.withdrawal?.length > 0 ? "has-withdrawal" : ""}">
+      <div class="entry-meta">
+        <span style="font-size:11px;color:#555;font-family:'M PLUS 1p',sans-serif;">${e.date} ${e.time}</span>
+        <span style="font-size:18px;">${MOOD_OPTIONS[e.mood]?.emoji || ""}</span>
+      </div>
+      <div class="entry-text">${e.note || e.physical || "記録あり"}</div>
+      ${e.withdrawal?.length > 0 ? `<div class="w-tags">${e.withdrawal.map(t => `<span class="w-tag">${t}</span>`).join("")}</div>` : ""}
+    </div>`;
+  });
+  container.innerHTML = html;
+}
+
+function renderLog() {
+  const container = document.getElementById("log-entries");
+  document.getElementById("log-title").textContent = `記録一覧 — ${entries.length}件`;
+  if (entries.length === 0) {
+    container.innerHTML = '<div class="empty-msg">まだ記録がありません</div>';
+    return;
+  }
+  container.innerHTML = entries.map(e => `
+    <div class="entry-card ${e.withdrawal?.length > 0 ? "has-withdrawal" : ""}">
+      <div class="entry-meta">
+        <div>
+          <div class="entry-date">${e.date}</div>
+          <div class="entry-time">${e.time}</div>
+        </div>
+        <span class="entry-emoji">${MOOD_OPTIONS[e.mood]?.emoji || ""}</span>
+      </div>
+      ${e.physical ? `<div class="entry-text">🩺 ${e.physical}</div>` : ""}
+      ${e.note ? `<div class="entry-note">✍ ${e.note}</div>` : ""}
+      ${e.withdrawal?.length > 0 ? `<div class="w-tags">${e.withdrawal.map(t => `<span class="w-tag">${t}</span>`).join("")}</div>` : ""}
+    </div>
+  `).join("");
+}
+
+function submitEntry() {
+  if (selectedMood === null) return;
+  const now = new Date();
+  const entry = {
+    id: Date.now(),
+    date: now.toLocaleDateString("ja-JP"),
+    time: now.toLocaleTimeString("ja-JP", { hour: "2-digit", minute: "2-digit" }),
+    mood: selectedMood,
+    physical: document.getElementById("input-physical").value,
+    withdrawal: [...selectedWithdrawal],
+    note: document.getElementById("input-note").value
+  };
+  entries.unshift(entry);
+  localStorage.setItem("qsd_entries", JSON.stringify(entries));
+
+  // Reset form
+  selectedMood = null;
+  selectedWithdrawal = [];
+  document.querySelectorAll(".mood-btn").forEach(b => b.classList.remove("active"));
+  document.querySelectorAll(".tag").forEach(b => b.classList.remove("active"));
+  document.getElementById("input-physical").value = "";
+  document.getElementById("input-note").value = "";
+  document.getElementById("submit-btn").disabled = true;
+
+  // Flash
+  const flash = document.getElementById("success-flash");
+  flash.style.display = "block";
+  setTimeout(() => { flash.style.display = "none"; showTab("home"); }, 1200);
+}
+
+function showTab(name) {
+  ["home","add","log"].forEach(t => {
+    document.getElementById("tab-" + t).classList.toggle("active", t === name);
+    document.getElementById("nav-" + t).classList.toggle("active", t === name);
+  });
+  if (name === "home") { renderRecent(); updateCounter(); }
+  if (name === "log") renderLog();
+}
+
+updateCounter();
+renderRecent();
+setInterval(updateCounter, 60000);
+</script>
+</body>
+</html>
